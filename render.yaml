@@ -1,30 +1,30 @@
-# Render Blueprint for FLUX: the NestJS API and the Next.js web app.
+# Render Blueprint for FLUX: the NestJS API and the Next.js web app, on Render's free plan.
 # The database is on Neon, not managed here: paste its direct (non-pooled) connection string
 # into DATABASE_URL when Render asks.
 #
 # Browsers only talk to flux-web; it forwards /api/v1/* to flux-api on the server side
 # (apps/web/src/app/api/v1/[...path]/route.ts), so the session cookie lives on the web origin.
+#
+# Free-plan limits: instances sleep after 15 minutes idle (about a minute to wake), and files
+# written to the instance are lost on every restart. To keep uploaded files, use S3-compatible
+# storage (STORAGE_DRIVER=s3 and the S3_* variables). To go paid, set plan: starter, move
+# `npm run prisma:deploy` from the API's buildCommand to a preDeployCommand, and optionally add a
+# disk for STORAGE_LOCAL_DIR.
 services:
   - type: web
     name: flux-api
     runtime: node
     region: oregon # keep both services and the Neon project in the same region
-    plan: starter # the disk and the pre-deploy command need a paid instance type
+    plan: free
     # --include=dev: the Nest CLI, TypeScript and the Prisma CLI are devDependencies, and
     # NODE_ENV=production would otherwise make npm skip them.
-    buildCommand: npm ci --include=dev && npm run build -w @flux/api
-    # Applies new migrations before each release goes live (prisma migrate deploy).
-    preDeployCommand: npm run prisma:deploy -w @flux/api
+    # prisma:deploy applies new migrations to Neon on every build (free plans have no
+    # pre-deploy command).
+    buildCommand: npm ci --include=dev && npm run build -w @flux/api && npm run prisma:deploy -w @flux/api
     # node directly (not npm), so SIGTERM reaches the API and it shuts down gracefully.
     startCommand: cd apps/api && node dist/main.js
     # Readiness: 503 while the database or file storage is unreachable.
     healthCheckPath: /api/v1/health
-    # Uploaded files (lab reports, attachments). The instance's own filesystem is wiped on
-    # every deploy, so files must live on a disk or in S3-compatible storage.
-    disk:
-      name: flux-files
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
@@ -37,15 +37,13 @@ services:
       - key: FILE_URL_SECRET
         generateValue: true # signs download links; required in production
       - key: STORAGE_DRIVER
-        value: local
-      - key: STORAGE_LOCAL_DIR
-        value: /var/data/storage
+        value: local # ephemeral on the free plan; see the note at the top
 
   - type: web
     name: flux-web
     runtime: node
     region: oregon
-    plan: starter
+    plan: free
     buildCommand: npm ci --include=dev && npm run build -w @flux/web
     startCommand: npm run start -w @flux/web
     healthCheckPath: /login
