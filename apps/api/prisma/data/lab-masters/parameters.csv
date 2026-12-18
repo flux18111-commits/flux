@@ -1,0 +1,177 @@
+Parameter ID,Parameter Name,Parameter Category,Symbol / Short Form
+PAR-001,Heterotrophic plate count,Microbiological,HPC
+PAR-002,Escherichia coli,Microbiological,E. coli
+PAR-003,Enterococci,Microbiological,ENT
+PAR-004,Total coliforms,Microbiological,TC
+PAR-005,Toxigenic Vibrio cholerae,Microbiological,
+PAR-006,Total trihalomethanes (THM),Chemical / Condition,THM
+PAR-007,Total haloacetic acids (HAA),Chemical / Condition,HAA
+PAR-008,Chlorite,Chemical / Condition,ClO₂⁻
+PAR-009,Chlorate,Chemical / Condition,ClO₃⁻
+PAR-010,Total petroleum hydrocarbons (TPH),Physical / General,TPH
+PAR-011,Electrical conductivity,Physical / General,EC
+PAR-012,pH,Physical / General,pH
+PAR-013,Total thermotolerant (faecal) coliforms,Microbiological,TFC
+PAR-014,Chemical oxygen demand (COD),Chemical / Condition,COD
+PAR-015,Biochemical oxygen demand (BOD5),Chemical / Condition,BOD₅
+PAR-016,Residual chlorine,Chemical / Condition,Cl₂ (res.)
+PAR-017,Total suspended solids (TSS),Physical / General,TSS
+PAR-018,Total phosphorus,Element / Metal,TP
+PAR-019,Total nitrogen,Chemical / Condition,TN
+PAR-020,Turbidity,Physical / General,NTU
+PAR-021,Nitrates,Chemical / Condition,NO₃⁻
+PAR-022,Nitrites,Chemical / Condition,NO₂⁻
+PAR-023,Arsenic,Element / Metal,As
+PAR-024,Cadmium,Element / Metal,Cd
+PAR-025,Chromium,Element / Metal,Cr
+PAR-026,Copper,Element / Metal,Cu
+PAR-027,Lead,Element / Metal,Pb
+PAR-028,Nickel,Element / Metal,Ni
+PAR-029,Selenium,Element / Metal,Se
+PAR-030,Thallium,Element / Metal,Tl
+PAR-031,Vanadium,Element / Metal,V
+PAR-032,Zinc,Element / Metal,Zn
+PAR-033,Acenaphthylene,Organic compound,
+PAR-034,Acenaphthene,Organic compound,
+PAR-035,Anthracene,Organic compound,
+PAR-036,Benz[a]anthracene,Organic compound,
+PAR-037,Benzo[ghi]perylene,Organic compound,
+PAR-038,Benzo[a]pyrene,Organic compound,
+PAR-039,Benzo[b]fluoranthene,Organic compound,
+PAR-040,Benzo[k]fluoranthene,Organic compound,
+PAR-041,Chrysene,Organic compound,
+PAR-042,"Dibenz[a,h]anthracene",Organic compound,
+PAR-043,Fluoranthene,Organic compound,
+PAR-044,Fluorene,Organic compound,
+PAR-045,"Indeno[1,2,3-cd]pyrene",Organic compound,
+PAR-046,Naphthalene,Organic compound,
+PAR-047,Phenanthrene,Organic compound,
+PAR-048,Pyrene,Organic compound,
+PAR-049,Total viable count,Microbiological,TVC
+PAR-050,Legionella spp.,Microbiological,Legionella spp.
+PAR-051,Iron,Element / Metal,Fe
+PAR-052,Sodium,Element / Metal,Na
+PAR-053,Chlorides,Chemical / Condition,Cl⁻
+PAR-054,Sulphates,Physical / General,SO₄²⁻
+PAR-055,Potassium,Element / Metal,K
+PAR-056,Calcium,Element / Metal,Ca
+PAR-057,Magnesium,Element / Metal,Mg
+PAR-058,Total hardness,Physical / General,
+PAR-059,Total dissolved solids (TDS),Physical / General,TDS
+PAR-060,Colour,Physical / General,
+PAR-061,Kinematic viscosity at 40°C,Physical / General,
+PAR-062,Kinematic viscosity at 100°C,Physical / General,
+PAR-063,Total base number (TBN),Chemical / Condition,TBN
+PAR-064,Total acid number (TAN),Chemical / Condition,TAN
+PAR-065,Water content,Chemical / Condition,
+PAR-066,Flash point,Physical / General,FP
+PAR-067,Insolubles,Chemical / Condition,
+PAR-068,Aluminium,Element / Metal,Al
+PAR-069,Tin,Element / Metal,Sn
+PAR-070,Silicon,Element / Metal,Si
+PAR-071,Phosphorus,Element / Metal,P
+PAR-072,Soot content,Chemical / Condition,
+PAR-073,Oxidation,Chemical / Condition,Ox
+PAR-074,Nitration,Chemical / Condition,Nitr
+PAR-075,Particle cleanliness code,Physical / General,
+PAR-076,Particle count,Physical / General,
+PAR-077,Fuel dilution,Chemical / Condition,
+PAR-078,Kinematic viscosity at 100°C (provisional interpretation),Analytical parameter,provisional interpretation
+PAR-079,Acid number (TAN),Analytical parameter,TAN
+PAR-080,Soot / insolubles,Analytical parameter,
+PAR-081,Base number (TBN),Analytical parameter,TBN
+PAR-082,Molybdenum,Elemental analysis parameter,Mo
+PAR-083,Silver,Elemental analysis parameter,Ag
+PAR-084,Manganese,Elemental analysis parameter,Mn
+PAR-085,Titanium,Elemental analysis parameter,
+PAR-086,Barium,Elemental analysis parameter,Ba
+PAR-087,Boron,Elemental analysis parameter,B
+PAR-088,Lithium,Elemental analysis parameter,Li
+PAR-089,PQ Index,Analytical / condition index,
+PAR-090,Oil unit rating,Condition rating / derived field,
+PAR-091,ISO cleanliness code,Condition classification,
+PAR-092,Asphaltenes,Analytical parameter,Asph
+PAR-093,Pentane insolubles,Analytical parameter,PI
+PAR-094,Specific gravity,Analytical parameter,
+PAR-095,Conductivity,Analytical parameter,
+PAR-096,Liquid-phase corrosion test result,Analytical parameter / test result,
+PAR-097,Vapour-phase corrosion test result,Analytical parameter / test result,
+PAR-098,Sulphation,Oil condition,absolute
+PAR-099,Sulphated ash,Analytical parameter,
+PAR-100,Viscosity at 40°C,Physical property,ν₄₀
+PAR-101,Viscosity at 100°C,Physical property,ν₁₀₀
+PAR-102,Sulphur,Elemental analysis,S
+PAR-103,Total Base Number,Oil condition,TBN
+PAR-104,Water Content by Karl Fischer,Oil condition,
+PAR-105,Chlorine,Elemental analysis,Cl
+PAR-106,Fuel Dilution (Flash Point),Fuel contamination,Flash Point
+PAR-107,Appearance and Visual Inspection,Physical property,
+PAR-108,Total Acid Number,Oil condition,TAN
+PAR-109,Flash Point (Mini Flash),Physical property,Mini Flash
+PAR-110,ISO Particle Count,Cleanliness,ISO 4406
+PAR-111,Glycol,Contamination,
+PAR-112,Fuel Dilution by GC,Fuel contamination,
+PAR-113,Kinematic Viscosity at 50°C,Physical property,
+PAR-114,Density at 15°C,Physical property,
+PAR-115,Cetane Index,Fuel quality,CI
+PAR-116,Acid Number,Fuel quality,
+PAR-117,Total Sediments Aged (TSA),Fuel cleanliness,TSA
+PAR-118,Total Sediments by Hot Filtration,Fuel cleanliness,
+PAR-119,Carbon Residue – Micro Method,Fuel composition,
+PAR-120,Carbon Residue – Micro Method on 10% Volume Distillation,Fuel composition,
+PAR-121,Cloud Point,Physical property,CP
+PAR-122,Pour Point,Physical property,PP
+PAR-123,Appearance,Physical property,
+PAR-124,Water,Fuel quality,H₂O
+PAR-125,Lubricity,Fuel performance,HFRR
+PAR-126,Ash,Fuel composition,Ash
+PAR-127,Catfines,Contamination,Al+Si
+PAR-128,CCAI,Calculated value,CCAI
+PAR-129,Carbon dioxide (CO₂),Emissions gas,CO₂
+PAR-130,Methane (CH₄),Greenhouse gas,CH₄
+PAR-131,Nitrous oxide (N₂O),Greenhouse gas,N₂O
+PAR-132,Nitrogen oxides (NOx),Emissions gas,NOx
+PAR-133,Sulphur oxides (SOx),Emissions gas,SOx
+PAR-134,Oxygen (O₂),Exhaust gas component,O₂
+PAR-135,Exhaust gas temperature,Operating / emissions measurement,
+PAR-136,Exhaust gas flow rate,Operating / emissions measurement,
+PAR-137,Fuel consumption rate,Operating / emissions measurement,
+PAR-138,Engine load,Operating / machinery measurement,
+PAR-139,Heterotrophic plate count (HPC/TVC) at 37°C,Microbiological,HPC/TVC
+PAR-140,Test,Physical / Chemical,
+PAR-141,Heterotrophic plate count (HPC) at 37°C,Microbiological,HPC
+PAR-142,Electrical conductivity at 25°C,Physical / Chemical,
+PAR-143,PAH - Acenaphthylene,Physical / Chemical,
+PAR-144,PAH - Acenaphthene,Physical / Chemical,
+PAR-145,PAH - Anthracene,Physical / Chemical,
+PAR-146,PAH - Benz[a]anthracene,Physical / Chemical,
+PAR-147,PAH - Benzo[ghi]perylene,Physical / Chemical,
+PAR-148,PAH - Benzo[a]pyrene,Physical / Chemical,
+PAR-149,PAH - Benzo[b]fluoranthene,Physical / Chemical,
+PAR-150,PAH - Benzo[k]fluoranthene,Physical / Chemical,
+PAR-151,PAH - Chrysene,Physical / Chemical,
+PAR-152,"PAH - Dibenz[a,h]anthracene",Physical / Chemical,
+PAR-153,PAH - Fluoranthene,Physical / Chemical,
+PAR-154,PAH - Fluorene,Physical / Chemical,
+PAR-155,"PAH - Indeno[1,2,3-cd]pyrene",Physical / Chemical,
+PAR-156,PAH - Naphthalene,Physical / Chemical,
+PAR-157,PAH - Phenanthrene,Physical / Chemical,
+PAR-158,PAH - Pyrene,Physical / Chemical,
+PAR-159,Total viable count (TVC) at 22°C,Microbiological,TVC
+PAR-160,Total coliforms at 37°C,Microbiological,
+PAR-161,Escherichia coli at 37°C,Microbiological,
+PAR-162,Total Base Number (mgKOH/g),Physical / Chemical,mgKOH/g
+PAR-163,PQ,Element / Metal,PQI
+PAR-164,Soot/ Insolubles,Physical / Chemical,Soot
+PAR-165,Fuel Dilution (Flash Point) (Normal/Caution/ Serious),Physical / Chemical,Flash Point
+PAR-166,Total Acid Number (mgKOH/g),Physical / Chemical,mgKOH/g
+PAR-167,Miniflash,Physical / Chemical,
+PAR-168,Glycol (%),Physical / Chemical,%
+PAR-169,K Viscosity at 40°C,Element / Metal,ν₄₀
+PAR-170,K Viscosity at 50°C,Element / Metal,ν₅₀
+PAR-171,K Viscosity at 100°C,Physical / Chemical,ν₁₀₀
+PAR-172,Density @ 15°C,Element / Metal,ρ₁₅
+PAR-173,Total Sediments by Hot Filteration,Element / Metal,TSE
+PAR-174,Carbon Residue: Micro method,Element / Metal,MCR
+PAR-175,Carbon Residue: Micro method on 10% volume distillation,Physical / Chemical,
+PAR-176,ULO,Physical / Chemical,

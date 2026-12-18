@@ -1,0 +1,114 @@
+/* The button, with the reason beside it when an action failed. */
+.wrap {
+  display: inline-flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.error {
+  max-width: 260px;
+  white-space: normal;
+  text-align: right;
+}
+
+/* The ⋮ button: quiet until hovered or open. */
+.trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Replaces the popover's centred default; the script sets top and left. */
+.menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-width: 176px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.item svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.item:hover:not(:disabled),
+.item:focus-visible {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+.item:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.danger,
+.danger svg {
+  color: var(--bad);
+}
+
+.danger:hover:not(:disabled),
+.danger:focus-visible {
+  background: var(--bad-soft);
+}
+
+.separator {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--border);
+}
+
+/* Phones: a bigger target. */
+@media (max-width: 639px) {
+  .trigger {
+    width: 40px;
+    height: 40px;
+  }
+
+  .item {
+    min-height: 42px;
+  }
+}

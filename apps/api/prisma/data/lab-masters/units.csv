@@ -1,0 +1,182 @@
+Unit ID,Unit Name,Unit Symbol,Physical Dimension
+UNT-001,Each,ea,Count
+UNT-002,Piece,pc,Count
+UNT-003,Kit,kit,Count
+UNT-004,Set,set,Count
+UNT-005,Sample,sample,Count
+UNT-006,Bottle,bottle,Count
+UNT-007,Vial,vial,Count
+UNT-008,Container,container,Count
+UNT-009,Pack,pack,Count
+UNT-010,Box,box,Count
+UNT-011,Pair,pair,Count
+UNT-012,Test,test,Count
+UNT-013,Analysis,analysis,Count
+UNT-014,Parameter,parameter,Count
+UNT-015,Report,report,Count
+UNT-016,Service,service,Count
+UNT-017,Visit,visit,Count
+UNT-018,Trip,trip,Count
+UNT-019,Shipment,shipment,Count
+UNT-020,Pallet,pallet,Count
+UNT-021,Hour,h,Time
+UNT-022,Minute,min,Time
+UNT-023,Day,day,Time
+UNT-024,Week,week,Time
+UNT-025,Month,month,Time
+UNT-026,Year,year,Time
+UNT-027,Kilogram,kg,Mass
+UNT-028,Gram,g,Mass
+UNT-029,Milligram,mg,Mass
+UNT-030,Microgram,µg,Mass
+UNT-031,Tonne,t,Mass
+UNT-032,Pound,lb,Mass
+UNT-033,Litre,L,Volume
+UNT-034,Millilitre,mL,Volume
+UNT-035,Microlitre,µL,Volume
+UNT-036,Cubic metre,m³,Volume
+UNT-037,US gallon,US gal,Volume
+UNT-038,Imperial gallon,Imp gal,Volume
+UNT-039,Millimetre,mm,Length
+UNT-040,Centimetre,cm,Length
+UNT-041,Metre,m,Length
+UNT-042,Kilometre,km,Length
+UNT-043,Inch,in,Length
+UNT-044,Foot,ft,Length
+UNT-045,Square centimetre,cm²,Area
+UNT-046,Square metre,m²,Area
+UNT-047,Degree Celsius,°C,Temperature
+UNT-048,Degree Fahrenheit,°F,Temperature
+UNT-049,Kelvin,K,Temperature
+UNT-050,Pascal,Pa,Pressure
+UNT-051,Kilopascal,kPa,Pressure
+UNT-052,Bar,bar,Pressure
+UNT-053,Millibar,mbar,Pressure
+UNT-054,Pounds per square inch,psi,Pressure
+UNT-055,Millimetre water column,mmH₂O,Pressure
+UNT-056,Litre per minute,L/min,Flow Rate
+UNT-057,Litre per second,L/s,Flow Rate
+UNT-058,Cubic metre per hour,m³/h,Flow Rate
+UNT-059,Cubic metre per second,m³/s,Flow Rate
+UNT-060,US gallon per minute,US gpm,Flow Rate
+UNT-061,Milligram per litre,mg/L,Concentration
+UNT-062,Microgram per litre,µg/L,Concentration
+UNT-063,Gram per litre,g/L,Concentration
+UNT-064,Milligram per kilogram,mg/kg,Concentration
+UNT-065,Microgram per kilogram,µg/kg,Concentration
+UNT-066,Parts per million,ppm,Concentration
+UNT-067,Parts per billion,ppb,Concentration
+UNT-068,Percent,%,Ratio
+UNT-069,Percent by volume,% v/v,Ratio
+UNT-070,Percent by mass,% w/w,Ratio
+UNT-071,pH,pH,pH
+UNT-072,Nephelometric turbidity unit,NTU,Turbidity
+UNT-073,Formazin nephelometric unit,FNU,Turbidity
+UNT-074,Microsiemens per centimetre,µS/cm,Conductivity
+UNT-075,Millisiemens per centimetre,mS/cm,Conductivity
+UNT-076,Practical salinity unit,PSU,Salinity
+UNT-077,Millivolt,mV,Electrical
+UNT-078,Volt,V,Electrical
+UNT-079,Milligram per litre as CaCO₃,mg/L as CaCO₃,Concentration
+UNT-080,Milligram per litre as Cl₂,mg/L as Cl₂,Concentration
+UNT-081,CFU per millilitre,CFU/mL,Microbiology
+UNT-082,CFU per 100 millilitres,CFU/100 mL,Microbiology
+UNT-083,CFU per gram,CFU/g,Microbiology
+UNT-084,MPN per millilitre,MPN/mL,Microbiology
+UNT-085,MPN per 100 millilitres,MPN/100 mL,Microbiology
+UNT-086,MPN per gram,MPN/g,Microbiology
+UNT-087,Organisms per millilitre,org/mL,Microbiology
+UNT-088,Organisms per cubic metre,org/m³,Microbiology
+UNT-089,Cells per millilitre,cells/mL,Microbiology
+UNT-090,Log reduction,log₁₀,Microbiology
+UNT-091,Presence / Absence,P/A,Qualitative
+UNT-092,Kilogram per cubic metre,kg/m³,Density
+UNT-093,Gram per cubic centimetre,g/cm³,Density
+UNT-094,Centistokes,cSt,Viscosity
+UNT-095,Centipoise,cP,Viscosity
+UNT-096,Watt,W,Power
+UNT-097,Kilowatt,kW,Power
+UNT-098,Megawatt,MW,Power
+UNT-099,Watt-hour,Wh,Energy
+UNT-100,Kilowatt-hour,kWh,Energy
+UNT-101,Megajoule,MJ,Energy
+UNT-102,Gigajoule,GJ,Energy
+UNT-103,Revolutions per minute,rpm,Rotational Speed
+UNT-104,Knot,kn,Speed
+UNT-105,Nautical mile,nm,Distance
+UNT-106,Grams per kilowatt-hour,g/kWh,Emissions
+UNT-107,Grams CO₂ per kilowatt-hour,gCO₂/kWh,Emissions
+UNT-108,Kilograms CO₂ equivalent,kg CO₂e,Emissions
+UNT-109,Tonnes CO₂ equivalent,t CO₂e,Emissions
+UNT-110,Parts per million by volume,ppmv,Gas Concentration
+UNT-111,Parts per billion by volume,ppbv,Gas Concentration
+UNT-112,Milligram per normal cubic metre,mg/Nm³,Gas Concentration
+UNT-113,Gram per normal cubic metre,g/Nm³,Gas Concentration
+UNT-114,Normal cubic metre per hour,Nm³/h,Gas Flow
+UNT-115,Kilogram per hour,kg/h,Mass Flow
+UNT-116,Tonne per day,t/day,Mass Flow
+UNT-117,Decibel,dB,Sound Level
+UNT-118,Hertz,Hz,Frequency
+UNT-119,Lux,lx,Illuminance
+UNT-120,Division,div,Instrument
+UNT-121,Calibration point,point,Instrument
+UNT-122,Milligram potassium hydroxide per gram,mg KOH/g,Concentration
+UNT-123,Colony forming units per litre,CFU/L,Microbiology
+UNT-124,Colony forming units per swab,CFU/swab,Microbiology
+UNT-125,Relative light units,RLU,Instrument
+UNT-126,Count per millilitre,count/mL,Count
+UNT-127,Percent mass by mass,% m/m,Ratio
+UNT-128,Kilogram per cubic metre,kg/m3,Density
+UNT-129,Not applicable,--,Dimensionless / Not applicable
+UNT-130,Mass percent,mass %,Ratio
+UNT-131,Milligram potassium hydroxide per gram,mgKOH/gm,Concentration
+UNT-132,Micrometre,µm,Length
+UNT-133,Weight percent,% wt,Ratio
+UNT-134,Volume percent,volume %,Ratio
+UNT-135,Milligram potassium hydroxide per gram,mgKOH/g,Concentration
+UNT-136,Roll,roll,Count
+UNT-137,Consignment,consignment,Count
+UNT-138,Day,d,Time
+UNT-139,Week,wk,Time
+UNT-140,Month,mo,Time
+UNT-141,Year,yr,Time
+UNT-142,Shift,shift,Time
+UNT-143,Mile,mi,Length
+UNT-144,Nanogram,ng,Mass
+UNT-145,Cubic centimetre,cm³,Volume
+UNT-146,Cubic foot,ft³,Volume
+UNT-147,Hectare,ha,Area
+UNT-148,Megapascal,MPa,Pressure
+UNT-149,Millilitre per minute,mL/min,Flow Rate
+UNT-150,Milligram per cubic metre,mg/m³,Concentration
+UNT-151,Microgram per cubic metre,µg/m³,Concentration
+UNT-152,Parts per trillion,ppt,Concentration
+UNT-153,Grams per kilogram,g/kg,Concentration
+UNT-154,Practical salinity,ppt (salinity),Salinity
+UNT-155,Microsiemens,µS,Conductance
+UNT-156,Millisiemens,mS,Conductance
+UNT-157,Dissolved oxygen – milligram per litre,mg/L DO,Oxygen
+UNT-158,Dissolved oxygen – percent saturation,% sat,Oxygen Saturation
+UNT-159,Hardness – milligram per litre as CaCO3,mg/L as CaCO₃ (hardness),Hardness
+UNT-160,Per 100 millilitres,/100 mL,Microbiology
+UNT-161,Number,no.,Count
+UNT-162,Particles per litre,particles/L,Particle Count
+UNT-163,Particles per millilitre,particles/mL,Particle Count
+UNT-164,Particles per cubic metre,particles/m³,Particle Count
+UNT-165,Square millimetre per second,mm²/s,Kinematic Viscosity
+UNT-166,Pascal second,Pa·s,Dynamic Viscosity
+UNT-167,Megawatt-hour,MWh,Energy
+UNT-168,Joule,J,Energy
+UNT-169,Kilowatt-hour per tonne,kWh/t,Specific Energy
+UNT-170,Kilograms per nautical mile,kg/nm,Emissions Intensity
+UNT-171,Grams per nautical mile,g/nm,Emissions Intensity
+UNT-172,Metre per second,m/s,Speed
+UNT-173,Percent load,% load,Ratio
+UNT-174,Kilohertz,kHz,Frequency
+UNT-175,Cubic metre per hour,m³/h (gas),Gas Flow
+UNT-176,Micrometre per metre,µm/m,Strain
+UNT-177,Nephelometric ratio unit,NRU,Turbidity
+UNT-178,Absorbance unit,AU,Optical response
+UNT-179,Particle count code,ISO Code,Classification code
+UNT-180,No unit / qualitative,—,Qualitative
+UNT-181,Per cent saturation,% saturation,Saturation

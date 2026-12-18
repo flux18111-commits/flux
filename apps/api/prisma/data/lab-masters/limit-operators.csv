@@ -1,0 +1,11 @@
+Operator ID,Operator Symbol,Operator Name,Operator Type,Required Value(s)
+LOP-001,=,Equal to,Comparison,1
+LOP-002,!=,Not equal to,Comparison,1
+LOP-003,>,Greater than,Comparison,1
+LOP-004,>=,Greater than or equal to,Comparison,1
+LOP-005,<,Less than,Comparison,1
+LOP-006,<=,Less than or equal to,Comparison,1
+LOP-007,BETWEEN,Within range,Range,2 (minimum and maximum)
+LOP-008,NOT BETWEEN,Outside range,Range,2 (minimum and maximum)
+LOP-009,AND,Both conditions must be true,Logical,2 conditions
+LOP-010,OR,At least one condition must be true,Logical,2 conditions

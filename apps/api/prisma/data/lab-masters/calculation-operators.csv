@@ -1,0 +1,15 @@
+Operator ID,Operator Symbol / Name,Operator Type,Operand Requirement
+COP-001,+,Arithmetic,2 operands
+COP-002,-,Arithmetic,2 operands
+COP-003,*,Arithmetic,2 operands
+COP-004,/,Arithmetic,2 operands
+COP-005,^,Arithmetic,2 operands
+COP-006,(),Grouping,Expression grouping
+COP-007,SUM,Function,One or more values
+COP-008,AVERAGE,Function,One or more values
+COP-009,MIN,Function,One or more values
+COP-010,MAX,Function,One or more values
+COP-011,ABS,Function,1 value
+COP-012,ROUND,Function,Value + decimal places
+COP-013,IF,Function,Condition + true value + false value
+COP-014,SQRT,Function,1 value

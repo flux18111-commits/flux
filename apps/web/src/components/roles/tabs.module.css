@@ -1,0 +1,110 @@
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tabActive {
+  color: var(--brand);
+  font-weight: 600;
+  border-bottom-color: var(--brand);
+}
+
+.permissionGroup {
+  border: 0;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.permissionGroup legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.matrixWrap {
+  overflow-x: auto;
+}
+
+.matrix {
+  border-collapse: collapse;
+  min-width: 100%;
+}
+
+.matrix th,
+.matrix td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.matrix th[scope='row'],
+.matrix thead th:first-child {
+  text-align: left;
+  font-weight: 500;
+  width: 40%;
+}
+
+.matrix thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.matrix input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+}
+
+.matrix input[type='radio'] {
+  width: 18px;
+  height: 18px;
+}
+
+/* Field Access: column headers set the whole group. */
+.columnButton {
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  font: inherit;
+  color: var(--brand);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.columnButton:hover {
+  text-decoration: underline;
+}
+
+.rowHint {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: normal;
+}
