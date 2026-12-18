@@ -1,0 +1,58 @@
+# Render Blueprint for FLUX: the NestJS API and the Next.js web app.
+# The database is on Neon, not managed here: paste its direct (non-pooled) connection string
+# into DATABASE_URL when Render asks.
+#
+# Browsers only talk to flux-web; it forwards /api/v1/* to flux-api on the server side
+# (apps/web/src/app/api/v1/[...path]/route.ts), so the session cookie lives on the web origin.
+services:
+  - type: web
+    name: flux-api
+    runtime: node
+    region: oregon # keep both services and the Neon project in the same region
+    plan: starter # the disk and the pre-deploy command need a paid instance type
+    # --include=dev: the Nest CLI, TypeScript and the Prisma CLI are devDependencies, and
+    # NODE_ENV=production would otherwise make npm skip them.
+    buildCommand: npm ci --include=dev && npm run build -w @flux/api
+    # Applies new migrations before each release goes live (prisma migrate deploy).
+    preDeployCommand: npm run prisma:deploy -w @flux/api
+    # node directly (not npm), so SIGTERM reaches the API and it shuts down gracefully.
+    startCommand: cd apps/api && node dist/main.js
+    # Readiness: 503 while the database or file storage is unreachable.
+    healthCheckPath: /api/v1/health
+    # Uploaded files (lab reports, attachments). The instance's own filesystem is wiped on
+    # every deploy, so files must live on a disk or in S3-compatible storage.
+    disk:
+      name: flux-files
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false # Neon direct connection string
+      - key: CORS_ORIGINS
+        sync: false # the flux-web URL, e.g. https://flux-web.onrender.com
+      - key: FILE_URL_SECRET
+        generateValue: true # signs download links; required in production
+      - key: STORAGE_DRIVER
+        value: local
+      - key: STORAGE_LOCAL_DIR
+        value: /var/data/storage
+
+  - type: web
+    name: flux-web
+    runtime: node
+    region: oregon
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build -w @flux/web
+    startCommand: npm run start -w @flux/web
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '3000' # apps/web/package.json runs `next start --port 3000`
+      - key: API_BASE_URL
+        sync: false # the flux-api URL + /api/v1, e.g. https://flux-api.onrender.com/api/v1
