@@ -14,7 +14,7 @@ services:
   - type: web
     name: flux-api
     runtime: node
-    region: oregon # keep both services and the Neon project in the same region
+    region: singapore # keep both services and the Neon project (AWS ap-southeast-1) in the same region
     plan: free
     # --include=dev: the Nest CLI, TypeScript and the Prisma CLI are devDependencies, and
     # NODE_ENV=production would otherwise make npm skip them.
@@ -42,7 +42,7 @@ services:
   - type: web
     name: flux-web
     runtime: node
-    region: oregon
+    region: singapore
     plan: free
     buildCommand: npm ci --include=dev && npm run build -w @flux/web
     startCommand: npm run start -w @flux/web
