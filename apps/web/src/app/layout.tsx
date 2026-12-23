@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { cookies } from 'next/headers';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
+import { parseTheme, THEME_COOKIE } from '@/lib/theme';
 import './globals.css';
 
 /** Inter (variable weight, Latin), served from this app: no request leaves the site. */
@@ -20,8 +22,9 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Render per request, so every page carries this request's CSP nonce (see proxy.ts).
   await connection();
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} data-theme={theme === 'system' ? undefined : theme}>
       <body>{children}</body>
     </html>
   );

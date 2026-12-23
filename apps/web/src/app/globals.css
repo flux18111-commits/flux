@@ -63,8 +63,12 @@
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
+/*
+ * Dark theme. Applied when the device is dark and the user has not chosen Light, or when they
+ * chose Dark (data-theme on <html>, see lib/theme.ts). Keep the two token lists identical.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     color-scheme: dark;
     --bg: #0b0f16;
     --surface: #121821;
@@ -98,6 +102,41 @@
     --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d99aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d99aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0f16;
+  --surface: #121821;
+  --surface-2: #19212c;
+  --surface-3: #222c39;
+  --sidebar-bg: #0e131b;
+  --field-bg: #0d1219;
+  --border: #232d3b;
+  --border-strong: #334153;
+  --text: #e6eaf0;
+  --text-2: #c4cbd6;
+  --muted: #8d99aa;
+  --brand: #7eabe9;
+  --brand-hover: #a0c2f1;
+  --brand-soft: #172438;
+  --on-brand: #0b0f16;
+  --primary: #2f6bcc;
+  --primary-hover: #3a78d8;
+  --on-primary: #ffffff;
+  --accent: #4fc3bf;
+  --ok: #4fcf8b;
+  --ok-soft: #11291e;
+  --bad: #f28b82;
+  --bad-soft: #351a1a;
+  --warn: #e6b84a;
+  --warn-soft: #322811;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 55%), 0 0 0 1px rgb(255 255 255 / 4%);
+  --focus: 0 0 0 3px rgb(126 171 233 / 30%);
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d99aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d99aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
 }
 
 @media (max-width: 639px) {

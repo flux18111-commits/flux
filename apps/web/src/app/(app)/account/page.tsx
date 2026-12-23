@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import { PageHeader } from '@/components/page-header';
+import { ThemeCard } from '@/components/theme-card';
 import { requireSession } from '@/lib/server-api';
+import { parseTheme, THEME_COOKIE } from '@/lib/theme';
 import { PasswordCard } from './change-password-form';
 
 export const metadata: Metadata = { title: 'Account · FLUX' };
 
 export default async function AccountPage() {
   const { user, tenant } = await requireSession();
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
     <>
       <PageHeader title="Account" description={`${user.name} · ${user.email}`} />
@@ -27,6 +31,7 @@ export default async function AccountPage() {
           </div>
         </dl>
       </section>
+      <ThemeCard initialTheme={theme} />
       <PasswordCard />
     </>
   );
