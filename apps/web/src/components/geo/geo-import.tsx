@@ -5,6 +5,7 @@ import {
   GEO_IMPORT_COLUMNS,
   MAX_GEO_IMPORT_BYTES,
   toCsv,
+  type FieldDefinitionImportResultDto,
   type GeoImportKind,
   type GeoImportResultDto,
   type GeoImportRowDto,
@@ -188,7 +189,8 @@ const STATUS_LABEL: Record<GeoImportRowDto['status'], { text: string; tone: stri
   error: { text: 'Skipped', tone: 'badge-bad' },
 };
 
-type AnyImportResult = GeoImportResultDto | LabMasterImportResultDto;
+type AnyImportResult =
+  GeoImportResultDto | LabMasterImportResultDto | FieldDefinitionImportResultDto;
 
 function downloadErrors(result: AnyImportResult) {
   const rows = result.rows.filter((r) => r.status === 'error');

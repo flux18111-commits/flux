@@ -10,6 +10,11 @@ import {
 } from '@flux/shared';
 import { hashPassword } from '../src/modules/auth/password';
 import {
+  FIELD_DEFINITION_IMPORT,
+  applyFieldDefinitions,
+  planFieldDefinitions,
+} from '../src/modules/field-definitions/field-definition-import';
+import {
   applyCountries,
   applyPorts,
   planCountries,
@@ -123,12 +128,34 @@ async function seedLabMasters(prisma: PrismaClient): Promise<void> {
   }
 }
 
+/**
+ * Field definitions (M28): the FLUX Field Definitions Catalogue, one row per usage, loaded
+ * through the same code as the import, while the table is empty.
+ */
+async function seedFieldDefinitions(prisma: PrismaClient): Promise<void> {
+  if ((await prisma.fieldDefinition.count()) > 0) {
+    console.log('Field definitions already loaded; left unchanged.');
+    return;
+  }
+  const file = await readFile(join(__dirname, 'data', 'field-definitions.csv'));
+  const sheet = await readSpreadsheet(file, FIELD_DEFINITION_IMPORT);
+  await prisma.$transaction(
+    async (tx) => {
+      const plan = await planFieldDefinitions(tx, sheet);
+      await applyFieldDefinitions(tx, plan);
+      report('Field definitions', plan.result);
+    },
+    { maxWait: 10_000, timeout: 300_000 },
+  );
+}
+
 async function main(): Promise<void> {
   const prisma = new PrismaClient();
   try {
     await seedBootstrapAdmin(prisma);
     await seedGeo(prisma);
     await seedLabMasters(prisma);
+    await seedFieldDefinitions(prisma);
     console.log('Seed complete.');
   } finally {
     await prisma.$disconnect();

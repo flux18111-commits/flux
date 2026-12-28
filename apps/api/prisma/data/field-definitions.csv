@@ -1,0 +1,412 @@
+Field ID,Field Name,Module,Functional Area,Field Type,Source,Source Reference,Active
+10001,Company Name,Client,Company Details,Text,User Input,,Yes
+10002,Company Code,Client,Company Details,Text,System Generated,,Yes
+10003,Company Type,Client,Company Details,Dropdown,Type Master,Company Type,Yes
+10004,Registration Number,Client,Company Details,Text,User Input,,Yes
+10005,Tax/VAT Number,Client,Company Details,Text,User Input,,Yes
+10006,Country,Client,Company Details,Dropdown,Country Master,Country,Yes
+10007,State/Region,Client,Company Details,Text,User Input,,Yes
+10008,City,Client,Company Details,Text,User Input,,Yes
+10009,Address Line 1,Client,Company Details,Text,User Input,,Yes
+10010,Address Line 2,Client,Company Details,Text,User Input,,Yes
+10011,Postal Code,Client,Company Details,Text,User Input,,Yes
+10012,Website,Client,Company Details,URL,User Input,,Yes
+10013,General Email,Client,Company Details,Email,User Input,,Yes
+10014,General Phone,Client,Company Details,Phone,User Input,,Yes
+10015,Default Currency,Client,Company Details,Dropdown,Currency Master,Currency,Yes
+10016,Payment Terms,Client,Company Details,Dropdown,Type Master,Payment Terms,Yes
+10017,Credit Limit,Client,Company Details,Currency,User Input,Currency: Default Currency,Yes
+10018,Account Status,Client,Company Details,Dropdown,Type Master,Status,Yes
+10019,Date Created,Client,Company Details,Date & Time,System Generated,,Yes
+10020,Last Updated,Client,Company Details,Date & Time,System Generated,,Yes
+10021,Contact Name,Client,Contacts,Text,User Input,,Yes
+10022,First Name,Client,Contacts,Text,User Input,,Yes
+10023,Last Name,Client,Contacts,Text,User Input,,Yes
+10024,Designation,Client,Contacts,Text,User Input,,Yes
+10025,Department,Client,Contacts,Text,User Input,,Yes
+10026,Contact Type,Client,Contacts,Dropdown,Type Master,Contact Type,Yes
+10027,Email Address,Client,Contacts,Email,User Input,,Yes
+10028,Alternate Email,Client,Contacts,Email,User Input,,Yes
+10029,Telephone,Client,Contacts,Phone,User Input,,Yes
+10030,Mobile Number,Client,Contacts,Phone,User Input,,Yes
+10031,Country,Client,Contacts,Dropdown,Country Master,Country,Yes
+10032,Preferred Contact Method,Client,Contacts,Dropdown,Type Master,Notification Channel / Contact Method,Yes
+10033,Primary Contact,Client,Contacts,Boolean,User Input,,Yes
+10034,Active Contact,Client,Contacts,Boolean,User Input,,Yes
+10035,Contact Notes,Client,Contacts,Text Area,User Input,,Yes
+10036,Vessel Name,Vessel,Vessel Details,Text,User Input,,Yes
+10037,Vessel ID,Vessel,Vessel Details,Reference,System Generated,,Yes
+10038,IMO Number,Vessel,Vessel Details,Text,User Input,,Yes
+10039,MMSI Number,Vessel,Vessel Details,Text,User Input,,Yes
+10040,Call Sign,Vessel,Vessel Details,Text,User Input,,Yes
+10041,Flag State,Vessel,Vessel Details,Dropdown,Country Master,Country,Yes
+10042,Vessel Type,Vessel,Vessel Details,Dropdown,Type Master,Vessel Type,Yes
+10043,Vessel Subtype,Vessel,Vessel Details,Dropdown,Type Master,Vessel Subtype,Yes
+10044,Classification Society,Vessel,Vessel Details,Dropdown,Type Master,Classification Society,Yes
+10045,Year Built,Vessel,Vessel Details,Number,User Input,,Yes
+10046,Gross Tonnage,Vessel,Vessel Details,Number,User Input,,Yes
+10047,Deadweight Tonnage,Vessel,Vessel Details,Decimal,User Input,,Yes
+10048,Length Overall,Vessel,Vessel Details,Decimal,User Input,,Yes
+10049,Beam,Vessel,Vessel Details,Decimal,User Input,,Yes
+10050,Shipyard,Vessel,Vessel Details,Text,User Input,,Yes
+10051,Main Engine Manufacturer,Vessel,Vessel Details,Text,User Input,,Yes
+10052,Main Engine Model,Vessel,Vessel Details,Text,User Input,,Yes
+10053,Main Engine Power,Vessel,Vessel Details,Decimal,User Input,,Yes
+10054,Fuel Type,Vessel,Vessel Details,Dropdown,Type Master,Fuel Type,Yes
+10055,Vessel Status,Vessel,Vessel Details,Dropdown,Type Master,Status,Yes
+10056,Date Added,Vessel,Vessel Details,Date & Time,System Generated,,Yes
+10057,Date Updated,Vessel,Vessel Details,Date & Time,System Generated,,Yes
+10058,Client,Vessel,Client–Vessel Relationships,Reference,Client Master,Client,Yes
+10059,Vessel,Vessel,Client–Vessel Relationships,Reference,Vessel Master,Vessel,Yes
+10060,Relationship Type,Vessel,Client–Vessel Relationships,Dropdown,Type Master,Relationship Type,Yes
+10061,Effective From,Vessel,Client–Vessel Relationships,Date,User Input,,Yes
+10062,Effective To,Vessel,Client–Vessel Relationships,Date,User Input,,Yes
+10063,Primary Client,Vessel,Client–Vessel Relationships,Boolean,User Input,,Yes
+10064,Relationship Status,Vessel,Client–Vessel Relationships,Dropdown,Type Master,Status,Yes
+10065,Client Reference,Vessel,Client–Vessel Relationships,Text,User Input,,Yes
+10066,Client Vessel Name,Vessel,Client–Vessel Relationships,Text,User Input,,Yes
+10067,Client Vessel Code,Vessel,Client–Vessel Relationships,Text,User Input,,Yes
+10068,Service,Sampling,Registration,Reference,Service Master,Service,Yes
+10069,Service Variant,Sampling,Registration,Reference,Service Variant Master,Service Variant,Yes
+10070,Client,Sampling,Registration,Reference,Client Master,Client,Yes
+10071,Vessel,Sampling,Registration,Reference,Vessel Master,Vessel,Yes
+10072,IMO Number,Sampling,Registration,Text,Vessel Master,Vessel → IMO Number,Yes
+10073,Registration Number,Sampling,Registration,Text,System Generated,,Yes
+10074,Client Reference Number,Sampling,Registration,Text,User Input,,Yes
+10075,Sampling Date,Sampling,Registration,Date,User Input,,Yes
+10076,Sampling Time,Sampling,Registration,Time,User Input,,Yes
+10077,Collection Date,Sampling,Registration,Date,User Input,,Yes
+10078,Collection Time,Sampling,Registration,Time,User Input,,Yes
+10079,Sample Location,Sampling,Registration,Reference,Sampling Location Master,Sampling Location,Yes
+10080,Sampling Point,Sampling,Registration,Text,User Input,,Yes
+10081,Sampling Method,Sampling,Registration,Dropdown,Type Master,Sampling Method,Yes
+10082,Sampling Personnel,Sampling,Registration,Text,User Input,,Yes
+10083,Sample Condition,Sampling,Registration,Dropdown,Type Master,Sample Condition,Yes
+10084,Sample Temperature,Sampling,Registration,Decimal,User Input,,Yes
+10085,Sample Quantity,Sampling,Registration,Decimal,User Input,,Yes
+10086,Sample Unit,Sampling,Registration,Dropdown,Units Master,Units,Yes
+10087,Sample Container,Sampling,Registration,Dropdown,Type Master,Sample Container,Yes
+10088,Preservation Method,Sampling,Registration,Dropdown,Type Master,Preservation Method,Yes
+10089,Refrigerated,Sampling,Registration,Boolean,User Input,,Yes
+10090,Seal Number,Sampling,Registration,Text,User Input,,Yes
+10091,Sample Remarks,Sampling,Registration,Text Area,User Input,,Yes
+10092,Date Received,Sampling,Registration,Date & Time,System Generated,,Yes
+10093,Received By,Sampling,Registration,Reference,User/Staff Master,Staff,Yes
+10094,Sample Status,Sampling,Registration,Dropdown,Type Master,Sample Status,Yes
+10095,Batch Number,Laboratory,Sample Tracking,Text,System Generated,,Yes
+10096,Laboratory Sample Number,Laboratory,Sample Tracking,Text,User Input / Import,,Yes
+10097,Sample ID,Laboratory,Sample Tracking,Reference,System Generated,,Yes
+10098,Bottle Number,Laboratory,Sample Tracking,Text,System Generated,,Yes
+10099,Bottle Type,Laboratory,Sample Tracking,Dropdown,Type Master,Bottle Type,Yes
+10100,Bottle Volume,Laboratory,Sample Tracking,Decimal,User Input / Configuration,,Yes
+10101,Bottle Unit,Laboratory,Sample Tracking,Dropdown,Units Master,Volume Units,Yes
+10102,Sample Received Date,Laboratory,Sample Tracking,Date & Time,System Generated,,Yes
+10103,Analysis Start Date,Laboratory,Sample Tracking,Date,User Input,,Yes
+10104,Analysis Completion Date,Laboratory,Sample Tracking,Date,User Input,,Yes
+10105,Analyst,Laboratory,Sample Tracking,Reference,User/Staff Master,Staff,Yes
+10106,Reviewing Analyst,Laboratory,Sample Tracking,Reference,User/Staff Master,Staff,Yes
+10107,Laboratory,Laboratory,Sample Tracking,Reference,Laboratory Master,Laboratory,Yes
+10108,Laboratory Reference,Laboratory,Sample Tracking,Text,User Input,,Yes
+10109,Analysis Status,Laboratory,Sample Tracking,Dropdown,Type Master,Analysis Status,Yes
+10110,Result Status,Laboratory,Sample Tracking,Dropdown,Type Master,Result Status,Yes
+10111,Correction Comment,Laboratory,Sample Tracking,Text Area,User Input,,Yes
+10112,Internal Laboratory Remarks,Laboratory,Sample Tracking,Text Area,User Input,,Yes
+10113,Courier Name,Laboratory,Sample Tracking,Text,User Input,,Yes
+10114,Courier Tracking Number,Laboratory,Sample Tracking,Text,User Input,,Yes
+10115,Airway Bill Number (AWB),Laboratory,Sample Tracking,Text,User Input,,Yes
+10116,Dispatch Date,Laboratory,Sample Tracking,Date,User Input,,Yes
+10117,Delivery Date,Laboratory,Sample Tracking,Date,User Input,,Yes
+10118,Sample Disposal Date,Laboratory,Sample Tracking,Date,User Input,,Yes
+10119,Sampling Programme Name,Sampling,"Rules, Schedules and History",Text,User Input,,Yes
+10120,Sampling Programme Type,Sampling,"Rules, Schedules and History",Dropdown,Type Master,Sampling Programme Type,Yes
+10121,Service,Sampling,"Rules, Schedules and History",Reference,Service Master,Service,Yes
+10122,Service Variant,Sampling,"Rules, Schedules and History",Reference,Service Variant Master,Service Variant,Yes
+10123,Vessel,Sampling,"Rules, Schedules and History",Reference,Vessel Master,Vessel,Yes
+10124,Client,Sampling,"Rules, Schedules and History",Reference,Client Master,Client,Yes
+10125,Sampling Frequency,Sampling,"Rules, Schedules and History",Number,User Input,,Yes
+10126,Frequency Unit,Sampling,"Rules, Schedules and History",Dropdown,Type Master,Frequency Unit,Yes
+10127,Schedule Start Date,Sampling,"Rules, Schedules and History",Date,User Input,,Yes
+10128,Last Sampling Date,Sampling,"Rules, Schedules and History",Date,System Generated / User Input,,Yes
+10129,Next Due Date,Sampling,"Rules, Schedules and History",Date,Calculated,,Yes
+10130,Reminder Count,Sampling,"Rules, Schedules and History",Number,User Input,,Yes
+10131,Reminder Interval,Sampling,"Rules, Schedules and History",Number,User Input,,Yes
+10132,Reminder Interval Unit,Sampling,"Rules, Schedules and History",Dropdown,Type Master,Reminder Interval Unit,Yes
+10133,Schedule Status,Sampling,"Rules, Schedules and History",Dropdown,Type Master,Schedule Status,Yes
+10134,Schedule Assignment Date,Sampling,"Rules, Schedules and History",Date,System Generated,,Yes
+10135,Schedule Assigned By,Sampling,"Rules, Schedules and History",Reference,User/Staff Master,Staff,Yes
+10136,Schedule Notes,Sampling,"Rules, Schedules and History",Text Area,User Input,,Yes
+10137,Sampling Completed Date,Sampling,"Rules, Schedules and History",Date,User Input,,Yes
+10138,Sampling History Status,Sampling,"Rules, Schedules and History",Dropdown,Type Master,Sampling History Status,Yes
+10139,Previous Due Date,Sampling,"Rules, Schedules and History",Date,System Generated,,Yes
+10140,Actual Sampling Date,Sampling,"Rules, Schedules and History",Date,User Input,,Yes
+10141,Machinery ID,Machinery,Machinery Details and Sampling Locations,Reference,Machinery Master,Machinery,Yes
+10142,Machinery Name,Machinery,Machinery Details and Sampling Locations,Reference,Approved Machinery Master,Approved Machinery,Yes
+10142,Machinery Name,Machinery,Machinery Configuration,Reference,Approved Machinery Master,Approved Machinery,Yes
+10143,Primary Component,Machinery,Machinery Details and Sampling Locations,Reference,Primary Component Master,Primary Component,Yes
+10143,Primary Component,Machinery,Machinery Configuration,Reference,Primary Component Master,Primary Component,Yes
+10144,Subcomponent,Machinery,Machinery Details and Sampling Locations,Reference,Subcomponent Master,Subcomponent,Yes
+10144,Subcomponent,Machinery,Machinery Configuration,Reference,Subcomponent Master,Subcomponent,Yes
+10145,Machinery Side,Machinery,Machinery Details and Sampling Locations,Reference,Side Master,Side,Yes
+10145,Machinery Side,Machinery,Machinery Configuration,Reference,Side Master,Side,Yes
+10146,Machinery Position,Machinery,Machinery Details and Sampling Locations,Reference,Position Master,Position,Yes
+10146,Machinery Position,Machinery,Machinery Configuration,Reference,Position Master,Position,Yes
+10147,Machinery Service,Machinery,Machinery Details and Sampling Locations,Reference,Service Master,Service,Yes
+10148,Machinery Manufacturer,Machinery,Machinery Details and Sampling Locations,Text,User Input,,Yes
+10149,Machinery Model,Machinery,Machinery Details and Sampling Locations,Text,User Input,,Yes
+10150,Serial Number,Machinery,Machinery Details and Sampling Locations,Text,User Input,,Yes
+10151,Equipment Tag Number,Machinery,Machinery Details and Sampling Locations,Text,User Input,,Yes
+10152,Installation Date,Machinery,Machinery Details and Sampling Locations,Date,User Input,,Yes
+10153,Commissioning Date,Machinery,Machinery Details and Sampling Locations,Date,User Input,,Yes
+10154,Machinery Status,Machinery,Machinery Details and Sampling Locations,Dropdown,Type Master,Machinery Status,Yes
+10155,Sampling Location,Machinery,Machinery Details and Sampling Locations,Reference,Sampling Location Master,Sampling Location,Yes
+10155,Sampling Location,Machinery,Sampling Location Configuration,Reference,Sampling Location Master,Sampling Location,Yes
+10155,Sampling Location,Sampling,Sampling Location Configuration,Reference,Sampling Location Master,Sampling Location,Yes
+10156,Sampling Location Position,Machinery,Machinery Details and Sampling Locations,Reference,Position Configuration,Position,Yes
+10157,Machinery Remarks,Machinery,Machinery Details and Sampling Locations,Text Area,User Input,,Yes
+10158,Onboard Test ID,Onboard Testing,Test Records and Equipment Calibration,Reference,System Generated,,Yes
+10159,Vessel,Onboard Testing,Test Records and Equipment Calibration,Reference,Vessel Master,Vessel,Yes
+10160,Machinery / Equipment,Onboard Testing,Test Records and Equipment Calibration,Reference,Machinery Master,Machinery / Equipment,Yes
+10161,Test Date,Onboard Testing,Test Records and Equipment Calibration,Date,User Input,,Yes
+10162,Test Time,Onboard Testing,Test Records and Equipment Calibration,Time,User Input,,Yes
+10163,Test Performed By,Onboard Testing,Test Records and Equipment Calibration,Reference,User/Staff Master,Staff,Yes
+10164,Test Category,Onboard Testing,Test Records and Equipment Calibration,Dropdown,Type Master,Test Category,Yes
+10165,Test Parameter,Onboard Testing,Test Records and Equipment Calibration,Reference,Parameter Master,Parameter,Yes
+10166,Test Method,Onboard Testing,Test Records and Equipment Calibration,Reference,Test Method Master,Test Method,Yes
+10167,Result Value,Onboard Testing,Test Records and Equipment Calibration,Decimal,User Input,,Yes
+10168,Result Text,Onboard Testing,Test Records and Equipment Calibration,Text,User Input,,Yes
+10169,Result Unit,Onboard Testing,Test Records and Equipment Calibration,Reference,Units Master,Units,Yes
+10170,Test Outcome,Onboard Testing,Test Records and Equipment Calibration,Dropdown,Type Master,Test Outcome,Yes
+10171,Equipment Used,Onboard Testing,Test Records and Equipment Calibration,Text,User Input,,Yes
+10172,Equipment Manufacturer,Onboard Testing,Test Records and Equipment Calibration,Text,User Input,,Yes
+10173,Equipment Model,Onboard Testing,Test Records and Equipment Calibration,Text,User Input,,Yes
+10174,Equipment Serial Number,Onboard Testing,Test Records and Equipment Calibration,Text,User Input,,Yes
+10175,Calibration Date,Onboard Testing,Test Records and Equipment Calibration,Date,User Input,,Yes
+10176,Calibration Due Date,Onboard Testing,Test Records and Equipment Calibration,Date,User Input / Calculated,,Yes
+10177,Calibration Certificate Number,Onboard Testing,Test Records and Equipment Calibration,Text,User Input,,Yes
+10178,Calibration Certificate,Onboard Testing,Test Records and Equipment Calibration,File,User Input,,Yes
+10179,Calibration Status,Onboard Testing,Test Records and Equipment Calibration,Dropdown,Type Master,Calibration Status,Yes
+10180,Test Remarks,Onboard Testing,Test Records and Equipment Calibration,Text Area,User Input,,Yes
+10181,Supporting Attachment,Onboard Testing,Test Records and Equipment Calibration,File,User Input,,Yes
+10182,Parameter,Laboratory,Results and Reports,Reference,Parameter Master,Parameter,Yes
+10182,Parameter,Laboratory,Test Configuration,Reference,Parameter Master,Parameter,Yes
+10183,Parameter Symbol,Laboratory,Results and Reports,Text,Parameter Master,Parameter Symbol,Yes
+10184,Test Method,Laboratory,Results and Reports,Reference,Test Method Master,Test Method,Yes
+10184,Test Method,Laboratory,Test Configuration,Reference,Test Method Master,Test Method,Yes
+10185,Unit,Laboratory,Results and Reports,Reference,Units Master,Units,Yes
+10185,Unit,Laboratory,Test Configuration,Reference,Units Master,Units,Yes
+10186,Reporting Context,Laboratory,Results and Reports,Dropdown,Template Configuration,Reporting Context,Yes
+10187,Result Value,Laboratory,Results and Reports,Decimal,Lab Input / Import,,Yes
+10188,Result Text,Laboratory,Results and Reports,Text,Lab Input / Import,,Yes
+10189,Result Qualifier,Laboratory,Results and Reports,Dropdown,Type Master,Result Qualifier,Yes
+10190,Detection Limit,Laboratory,Results and Reports,Decimal,Template Configuration,,Yes
+10191,Quantification Limit,Laboratory,Results and Reports,Decimal,Template Configuration,,Yes
+10192,Measurement Uncertainty,Laboratory,Results and Reports,Decimal,Lab Input / Import,,Yes
+10193,Minimum Limit,Laboratory,Results and Reports,Decimal,Template Configuration,,Yes
+10194,Maximum Limit,Laboratory,Results and Reports,Decimal,Template Configuration,,Yes
+10195,Regulatory Limit,Laboratory,Results and Reports,Decimal,Template Configuration,,Yes
+10196,Result Evaluation,Laboratory,Results and Reports,Dropdown,Calculated,,Yes
+10197,Result Remarks,Laboratory,Results and Reports,Text Area,Lab Input,,Yes
+10198,Analyst,Laboratory,Results and Reports,Reference,User/Staff Master,Staff,Yes
+10199,Analysis Date,Laboratory,Results and Reports,Date,Lab Input,,Yes
+10200,Review Date,Laboratory,Results and Reports,Date,System Generated,,Yes
+10201,Reviewed By,Laboratory,Results and Reports,Reference,User/Staff Master,Staff,Yes
+10202,Report Number,Laboratory,Results and Reports,Text,System Generated,,Yes
+10203,Report Date,Laboratory,Results and Reports,Date,System Generated,,Yes
+10204,Report Template,Laboratory,Results and Reports,Reference,Template Master,Template,Yes
+10205,Report Version,Laboratory,Results and Reports,Number,System Generated,,Yes
+10206,Publication Date,Laboratory,Results and Reports,Date & Time,System Generated,,Yes
+10207,Published By,Laboratory,Results and Reports,Reference,User/Staff Master,Staff,Yes
+10208,Document ID,Reports,Documents,Reference,System Generated,,Yes
+10209,Document Name,Reports,Documents,Text,User Input,,Yes
+10210,Document Type,Reports,Documents,Dropdown,Type Master,Document Type,Yes
+10211,Document Category,Reports,Documents,Dropdown,Type Master,Document Category,Yes
+10212,Document Number,Reports,Documents,Text,User Input,,Yes
+10213,Document Version,Reports,Documents,Text,User Input,,Yes
+10214,Document Date,Reports,Documents,Date,User Input,,Yes
+10215,Effective Date,Reports,Documents,Date,User Input,,Yes
+10216,Expiry Date,Reports,Documents,Date,User Input,,Yes
+10217,Related Client,Reports,Documents,Reference,Client Master,Client,Yes
+10218,Related Vessel,Reports,Documents,Reference,Vessel Master,Vessel,Yes
+10219,Related Service,Reports,Documents,Reference,Service Master,Service,Yes
+10220,Related Sample,Reports,Documents,Reference,Sample Record,Sample,Yes
+10221,Uploaded By,Reports,Documents,Reference,User/Staff Master,Staff,Yes
+10222,Upload Date,Reports,Documents,Date & Time,System Generated,,Yes
+10223,File Name,Reports,Documents,Text,System Generated,,Yes
+10224,File Format,Reports,Documents,Text,System Generated,,Yes
+10225,File Size,Reports,Documents,Number,System Generated,,Yes
+10226,Document Status,Reports,Documents,Dropdown,Type Master,Document Status,Yes
+10227,Document Remarks,Reports,Documents,Text Area,User Input,,Yes
+10228,Attachment,Reports,Documents,File,User Input,,Yes
+10229,User ID,Administration,Users and Roles,Reference,System Generated,,Yes
+10230,Username,Administration,Users and Roles,Text,User Input,,Yes
+10231,First Name,Administration,Users and Roles,Text,User Input,,Yes
+10232,Last Name,Administration,Users and Roles,Text,User Input,,Yes
+10233,Email Address,Administration,Users and Roles,Email,User Input,,Yes
+10234,Phone Number,Administration,Users and Roles,Phone,User Input,,Yes
+10235,User Role,Administration,Users and Roles,Reference,Role Master,Role,Yes
+10236,User Type,Administration,Users and Roles,Dropdown,Type Master,User Type,Yes
+10237,Assigned Client,Administration,Users and Roles,Reference,Client Master,Client,Yes
+10238,Assigned Vessel,Administration,Users and Roles,Reference,Vessel Master,Vessel,Yes
+10239,Account Status,Administration,Users and Roles,Dropdown,Type Master,Account Status,Yes
+10240,Account Created Date,Administration,Users and Roles,Date & Time,System Generated,,Yes
+10241,Last Login Date,Administration,Users and Roles,Date & Time,System Generated,,Yes
+10242,Password Last Changed,Administration,Users and Roles,Date & Time,System Generated,,Yes
+10243,Two-Factor Authentication Enabled,Administration,Users and Roles,Boolean,System Generated,,Yes
+10244,Default Portal,Administration,Users and Roles,Dropdown,Type Master,Portal Type,Yes
+10245,Preferred Language,Administration,Users and Roles,Dropdown,Type Master,Language,Yes
+10246,Time Zone,Administration,Users and Roles,Dropdown,Type Master,Time Zone,Yes
+10247,Notification Type,Administration,Notifications and Reminders,Dropdown,Type Master,Notification Type,Yes
+10248,Notification Channel,Administration,Notifications and Reminders,Dropdown,Type Master,Notification Channel,Yes
+10249,Notification Recipient,Administration,Notifications and Reminders,Reference,User/Contact Master,User / Contact,Yes
+10250,Recipient Type,Administration,Notifications and Reminders,Dropdown,Type Master,Recipient Type,Yes
+10251,Notification Subject,Administration,Notifications and Reminders,Text,User Input / Configuration,,Yes
+10252,Notification Message,Administration,Notifications and Reminders,Text Area,User Input / Configuration,,Yes
+10253,Notification Date,Administration,Notifications and Reminders,Date & Time,System Generated,,Yes
+10254,Scheduled Notification Date,Administration,Notifications and Reminders,Date & Time,Calculated,,Yes
+10255,Notification Frequency,Administration,Notifications and Reminders,Dropdown,Type Master,Notification Frequency,Yes
+10256,Reminder Type,Administration,Notifications and Reminders,Dropdown,Type Master,Reminder Type,Yes
+10257,Reminder Date,Administration,Notifications and Reminders,Date,Calculated,,Yes
+10258,Notification Status,Administration,Notifications and Reminders,Dropdown,Type Master,Notification Status,Yes
+10259,Delivery Status,Administration,Notifications and Reminders,Dropdown,Type Master,Delivery Status,Yes
+10260,Delivery Reference,Administration,Notifications and Reminders,Text,System Generated,,Yes
+10261,Notification Remarks,Administration,Notifications and Reminders,Text Area,User Input,,Yes
+10262,Product ID,Products,Product Details and Pricing,Reference,System Generated,,Yes
+10263,Product Name,Products,Product Details and Pricing,Text,User Input,,Yes
+10264,Product Code,Products,Product Details and Pricing,Text,User Input,,Yes
+10265,Product Category,Products,Product Details and Pricing,Reference,Product Category Master,Product Category,Yes
+10266,Related Service,Products,Product Details and Pricing,Reference,Service Master,Service,Yes
+10267,Product Type,Products,Product Details and Pricing,Dropdown,Type Master,Product Type,Yes
+10268,Product Description,Products,Product Details and Pricing,Text Area,User Input,,Yes
+10269,Product Unit,Products,Product Details and Pricing,Reference,Units Master,Units,Yes
+10270,Manufacturer,Products,Product Details and Pricing,Text,User Input,,Yes
+10271,Model Number,Products,Product Details and Pricing,Text,User Input,,Yes
+10272,SKU,Products,Product Details and Pricing,Text,User Input,,Yes
+10273,Barcode,Products,Product Details and Pricing,Text,User Input,,Yes
+10274,Standard Price,Products,Product Details and Pricing,Currency,User Input,,Yes
+10275,Currency,Products,Product Details and Pricing,Reference,Currency Master,Currency,Yes
+10276,Tax Type,Products,Product Details and Pricing,Dropdown,Type Master,Tax Type,Yes
+10277,Tax Rate,Products,Product Details and Pricing,Percentage,User Input,,Yes
+10278,Price Type,Products,Product Details and Pricing,Dropdown,Type Master,Price Type,Yes
+10279,Effective From,Products,Product Details and Pricing,Date,User Input,,Yes
+10280,Effective To,Products,Product Details and Pricing,Date,User Input,,Yes
+10281,Product Status,Products,Product Details and Pricing,Dropdown,Type Master,Product Status,Yes
+10282,Product Image,Products,Product Details and Pricing,File,User Input,,Yes
+10283,Product Attachment,Products,Product Details and Pricing,File,User Input,,Yes
+10284,Order ID,Orders,Order Details and Order Lines,Reference,System Generated,,Yes
+10285,Order Number,Orders,Order Details and Order Lines,Text,System Generated,,Yes
+10286,Client,Orders,Order Details and Order Lines,Reference,Client Master,Client,Yes
+10287,Order Date,Orders,Order Details and Order Lines,Date,System Generated / User Input,,Yes
+10288,Requested By,Orders,Order Details and Order Lines,Reference,User/Contact Master,User / Contact,Yes
+10289,Client Purchase Order Number,Orders,Order Details and Order Lines,Text,User Input,,Yes
+10290,Order Status,Orders,Order Details and Order Lines,Dropdown,Type Master,Order Status,Yes
+10291,Order Currency,Orders,Order Details and Order Lines,Reference,Currency Master,Currency,Yes
+10292,Payment Terms,Orders,Order Details and Order Lines,Dropdown,Type Master,Payment Terms,Yes
+10293,Required Delivery Date,Orders,Order Details and Order Lines,Date,User Input,,Yes
+10294,Delivery Address,Orders,Order Details and Order Lines,Address,User Input,,Yes
+10295,Order Notes,Orders,Order Details and Order Lines,Text Area,User Input,,Yes
+10296,Subtotal,Orders,Order Details and Order Lines,Currency,Calculated,,Yes
+10297,Discount Amount,Orders,Order Details and Order Lines,Currency,Calculated,,Yes
+10298,Tax Amount,Orders,Order Details and Order Lines,Currency,Calculated,,Yes
+10299,Total Amount,Orders,Order Details and Order Lines,Currency,Calculated,,Yes
+10300,Order Line ID,Orders,Order Details and Order Lines,Reference,System Generated,,Yes
+10301,Product,Orders,Order Details and Order Lines,Reference,Product Master,Product,Yes
+10302,Service,Orders,Order Details and Order Lines,Reference,Service Master,Service,Yes
+10303,Quantity,Orders,Order Details and Order Lines,Decimal,User Input,,Yes
+10304,Unit Price,Orders,Order Details and Order Lines,Currency,User Input / Pricing,,Yes
+10305,Line Discount,Orders,Order Details and Order Lines,Percentage,User Input,,Yes
+10306,Line Tax,Orders,Order Details and Order Lines,Currency,Calculated,,Yes
+10307,Line Total,Orders,Order Details and Order Lines,Currency,Calculated,,Yes
+10308,Line Description,Orders,Order Details and Order Lines,Text Area,User Input,,Yes
+10309,Kit ID,Orders,Kits and Shipments,Reference,System Generated,,Yes
+10310,Kit Number,Orders,Kits and Shipments,Text,System Generated,,Yes
+10311,Related Order,Orders,Kits and Shipments,Reference,Order Master,Order,Yes
+10312,Related Order Line,Orders,Kits and Shipments,Reference,Order Line,Order Line,Yes
+10313,Kit Type,Orders,Kits and Shipments,Dropdown,Type Master,Kit Type,Yes
+10314,Kit Contents,Orders,Kits and Shipments,Text Area,Configuration,,Yes
+10315,Kit Quantity,Orders,Kits and Shipments,Number,User Input,,Yes
+10316,Kit Preparation Date,Orders,Kits and Shipments,Date,User Input,,Yes
+10317,Kit Dispatch Date,Orders,Kits and Shipments,Date,User Input,,Yes
+10318,Courier,Orders,Kits and Shipments,Text,User Input,,Yes
+10319,AWB Number,Orders,Kits and Shipments,Text,User Input,,Yes
+10320,Dispatch Tracking Number,Orders,Kits and Shipments,Text,User Input,,Yes
+10321,Delivery Address,Orders,Kits and Shipments,Address,User Input,,Yes
+10322,Delivery Date,Orders,Kits and Shipments,Date,User Input,,Yes
+10323,Kit Status,Orders,Kits and Shipments,Dropdown,Type Master,Kit Status,Yes
+10324,Returned Date,Orders,Kits and Shipments,Date,User Input,,Yes
+10325,Kit Remarks,Orders,Kits and Shipments,Text Area,User Input,,Yes
+10326,Invoice ID,Finance,Invoices and Payments,Reference,System Generated,,Yes
+10327,Invoice Number,Finance,Invoices and Payments,Text,System Generated,,Yes
+10328,Client,Finance,Invoices and Payments,Reference,Client Master,Client,Yes
+10329,Related Order,Finance,Invoices and Payments,Reference,Order Master,Order,Yes
+10330,Invoice Date,Finance,Invoices and Payments,Date,User Input / System Generated,,Yes
+10331,Due Date,Finance,Invoices and Payments,Date,Calculated / User Input,,Yes
+10332,Invoice Currency,Finance,Invoices and Payments,Reference,Currency Master,Currency,Yes
+10333,Payment Terms,Finance,Invoices and Payments,Dropdown,Type Master,Payment Terms,Yes
+10334,Subtotal,Finance,Invoices and Payments,Currency,Calculated,,Yes
+10335,Discount Amount,Finance,Invoices and Payments,Currency,Calculated,,Yes
+10336,Tax Amount,Finance,Invoices and Payments,Currency,Calculated,,Yes
+10337,Total Amount,Finance,Invoices and Payments,Currency,Calculated,,Yes
+10338,Amount Paid,Finance,Invoices and Payments,Currency,Calculated,,Yes
+10339,Outstanding Amount,Finance,Invoices and Payments,Currency,Calculated,,Yes
+10340,Invoice Status,Finance,Invoices and Payments,Dropdown,Type Master,Invoice Status,Yes
+10341,Invoice Line ID,Finance,Invoices and Payments,Reference,System Generated,,Yes
+10342,Description,Finance,Invoices and Payments,Text Area,User Input,,Yes
+10343,Quantity,Finance,Invoices and Payments,Decimal,User Input,,Yes
+10344,Unit Price,Finance,Invoices and Payments,Currency,User Input,,Yes
+10345,Line Total,Finance,Invoices and Payments,Currency,Calculated,,Yes
+10346,Payment ID,Finance,Invoices and Payments,Reference,System Generated,,Yes
+10347,Payment Date,Finance,Invoices and Payments,Date,User Input,,Yes
+10348,Payment Amount,Finance,Invoices and Payments,Currency,User Input,,Yes
+10349,Payment Method,Finance,Invoices and Payments,Dropdown,Type Master,Payment Method,Yes
+10350,Payment Reference,Finance,Invoices and Payments,Text,User Input,,Yes
+10351,Payment Status,Finance,Invoices and Payments,Dropdown,Type Master,Payment Status,Yes
+10352,Payment Remarks,Finance,Invoices and Payments,Text Area,User Input,,Yes
+10353,Record ID,Administration,Audit and System Tracking,Reference,System Generated,,Yes
+10354,Created By,Administration,Audit and System Tracking,Reference,System Generated,,Yes
+10355,Created Date,Administration,Audit and System Tracking,Date & Time,System Generated,,Yes
+10356,Last Modified By,Administration,Audit and System Tracking,Reference,System Generated,,Yes
+10357,Last Modified Date,Administration,Audit and System Tracking,Date & Time,System Generated,,Yes
+10358,Record Status,Administration,Audit and System Tracking,Dropdown,Type Master,Record Status,Yes
+10359,Active,Administration,Audit and System Tracking,Boolean,User Input / System,,Yes
+10360,Deleted,Administration,Audit and System Tracking,Boolean,System Generated,,Yes
+10361,Deleted By,Administration,Audit and System Tracking,Reference,System Generated,,Yes
+10362,Deleted Date,Administration,Audit and System Tracking,Date & Time,System Generated,,Yes
+10363,Approved By,Administration,Audit and System Tracking,Reference,System Generated,,Yes
+10364,Approval Date,Administration,Audit and System Tracking,Date & Time,System Generated,,Yes
+10365,Version Number,Administration,Audit and System Tracking,Number,System Generated,,Yes
+10366,Source System,Administration,Audit and System Tracking,Text,System Generated,,Yes
+10367,Import Batch ID,Administration,Audit and System Tracking,Reference,System Generated,,Yes
+10368,Import Date,Administration,Audit and System Tracking,Date & Time,System Generated,,Yes
+10369,External Reference,Administration,Audit and System Tracking,Text,User Input / Integration,,Yes
+10370,Monitoring Record ID,Environmental Monitoring,Monitoring and Verification,Reference,System Generated,,Yes
+10371,Monitoring Type,Environmental Monitoring,Monitoring and Verification,Dropdown,Type Master,Monitoring Type,Yes
+10372,Monitoring Date,Environmental Monitoring,Monitoring and Verification,Date,User Input,,Yes
+10373,Monitoring Location,Environmental Monitoring,Monitoring and Verification,Text,User Input,,Yes
+10374,Related Vessel,Environmental Monitoring,Monitoring and Verification,Reference,Vessel Master,Vessel,Yes
+10375,Related Machinery,Environmental Monitoring,Monitoring and Verification,Reference,Machinery Master,Machinery,Yes
+10376,Monitoring Parameter,Environmental Monitoring,Monitoring and Verification,Reference,Parameter Master,Parameter,Yes
+10377,Monitoring Method,Environmental Monitoring,Monitoring and Verification,Reference,Test Method Master,Test Method,Yes
+10378,Measurement Value,Environmental Monitoring,Monitoring and Verification,Decimal,User Input / Integration,,Yes
+10379,Measurement Unit,Environmental Monitoring,Monitoring and Verification,Reference,Units Master,Units,Yes
+10380,Measurement Duration,Environmental Monitoring,Monitoring and Verification,Decimal,User Input,,Yes
+10381,Equipment Used,Environmental Monitoring,Monitoring and Verification,Reference,Equipment Master,Equipment,Yes
+10382,Equipment Calibration Due Date,Environmental Monitoring,Monitoring and Verification,Date,Equipment Record,,Yes
+10383,Data Source,Environmental Monitoring,Monitoring and Verification,Dropdown,Type Master,Data Source,Yes
+10384,Data Collection Method,Environmental Monitoring,Monitoring and Verification,Dropdown,Type Master,Data Collection Method,Yes
+10385,Verification Status,Environmental Monitoring,Monitoring and Verification,Dropdown,Type Master,Verification Status,Yes
+10386,Verification Date,Environmental Monitoring,Monitoring and Verification,Date,User Input,,Yes
+10387,Verified By,Environmental Monitoring,Monitoring and Verification,Reference,User/Staff Master,Staff,Yes
+10388,Supporting Document,Environmental Monitoring,Monitoring and Verification,File,User Input,,Yes
+10389,Monitoring Remarks,Environmental Monitoring,Monitoring and Verification,Text Area,User Input,,Yes
+10390,Port,Vessel,Vessel Details,Reference,Master Data,Port Master,Yes
+10391,Country Code,Client,Company Details,Text,Master Data,Country Master – Country Code,Yes
+10391,Country Code,Client,Contacts,Text,Master Data,Country Master – Country Code,Yes
+10392,Country Phone Code,Client,Contacts,Text,Master Data,Country Master – Phone Code,Yes
+10393,Side Combination,Machinery,Machinery Configuration,Reference,Master Data,Side Combination Master,Yes
+10394,Machinery Structure Configuration,Machinery,Machinery Configuration,Reference,Master Data,Machinery Structure Configuration,Yes
+10395,Position Configuration,Machinery,Machinery Configuration,Reference,Master Data,Position Configuration,Yes
+10396,Location Position Configuration,Machinery,Sampling Location Configuration,Reference,Master Data,Location Position Configuration,Yes
+10396,Location Position Configuration,Sampling,Sampling Location Configuration,Reference,Master Data,Location Position Configuration,Yes
+10397,Approved Reusable Machinery,Machinery,Reusable Machinery,Reference,Master Data,Approved Reusable Machinery Master,Yes
+10398,Limit Set / Limit Reference,Laboratory,Limits Configuration,Reference,Master Data,Limits Master,Yes
+10399,Operator,Laboratory,Test Records,Reference,Master Data,Operators Master,Yes

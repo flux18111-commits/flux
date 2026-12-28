@@ -571,6 +571,40 @@ model LabLimitOperator {
 /// Per-tenant counters for human-readable codes (client CL-00001; later vessels, batches,
 /// samples). Incremented inside the caller's transaction, so numbers never repeat and failed
 /// saves leave no gaps.
+model FieldDefinition {
+  id              String   @id @default(uuid()) @db.Uuid
+  /// The permanent numeric Field ID (10001, ...). Unique and never reused.
+  fieldId         Int      @unique @map("field_id")
+  name            String
+  fieldType       String   @map("field_type")
+  source          String
+  sourceReference String?  @map("source_reference")
+  isActive        Boolean  @default(true) @map("is_active")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  usages FieldUsage[]
+
+  @@map("field_definitions")
+}
+
+/// Where a field definition is used. One definition, any number of usages.
+model FieldUsage {
+  id                String   @id @default(uuid()) @db.Uuid
+  fieldDefinitionId String   @map("field_definition_id") @db.Uuid
+  module            String
+  functionalArea    String   @map("functional_area")
+  /// Display order within the definition.
+  position          Int      @default(0)
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  definition FieldDefinition @relation(fields: [fieldDefinitionId], references: [id], onDelete: Cascade)
+
+  @@index([fieldDefinitionId])
+  @@index([module, functionalArea])
+  @@map("field_usages")
+}
+
 model TenantSequence {
   tenantId  String @map("tenant_id") @db.Uuid
   key       String

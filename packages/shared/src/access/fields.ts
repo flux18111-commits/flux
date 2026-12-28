@@ -31,6 +31,11 @@ export interface FieldDefinition {
   /** Levels this field supports (default: all three). */
   levels?: readonly FieldAccess[];
   hint?: string;
+  /**
+   * The field's Field ID in the Field Definitions catalogue (M28), if it is there. The role
+   * editor takes its name, module and functional area from the catalogue.
+   */
+  fieldId?: number;
 }
 
 /**
@@ -38,6 +43,9 @@ export interface FieldDefinition {
  * - fixed fields: the keys below;
  * - custom fields: `custom.<key>` (clients and vessels);
  * - sample registration fields: `<serviceTypeId>.<key>` (batch and sample fields of that type).
+ *
+ * `fieldId` links a fixed field to the catalogue; only fields the app enforces are listed here,
+ * so the catalogue never offers a restriction that would have no effect.
  */
 export const FIELD_ENTITIES = [
   {
@@ -47,13 +55,14 @@ export const FIELD_ENTITIES = [
     /** Users see the mapping only for roles that can open this menu. */
     viewPermission: 'clients.view',
     customFieldEntity: 'client',
+    catalogueModule: 'Client',
     fields: [
-      { key: 'name', label: 'Client name', levels: ['edit', 'view'] },
+      { key: 'name', label: 'Client name', fieldId: 10001, levels: ['edit', 'view'] },
       { key: 'tradingName', label: 'Trading name' },
-      { key: 'email', label: 'Email' },
-      { key: 'phone', label: 'Phone' },
-      { key: 'website', label: 'Website' },
-      { key: 'taxNumber', label: 'Tax number' },
+      { key: 'email', label: 'Email', fieldId: 10013 },
+      { key: 'phone', label: 'Phone', fieldId: 10014 },
+      { key: 'website', label: 'Website', fieldId: 10012 },
+      { key: 'taxNumber', label: 'Tax number', fieldId: 10005 },
       { key: 'notes', label: 'Notes' },
       { key: 'addresses', label: 'Addresses', hint: 'The Addresses section' },
       { key: 'contacts', label: 'Contacts', hint: 'The Contacts section' },
@@ -66,18 +75,19 @@ export const FIELD_ENTITIES = [
     module: 'vessels',
     viewPermission: 'vessels.view',
     customFieldEntity: 'vessel',
+    catalogueModule: 'Vessel',
     fields: [
-      { key: 'name', label: 'Vessel name', levels: ['edit', 'view'] },
-      { key: 'imoNumber', label: 'IMO number' },
+      { key: 'name', label: 'Vessel name', fieldId: 10036, levels: ['edit', 'view'] },
+      { key: 'imoNumber', label: 'IMO number', fieldId: 10038 },
       { key: 'previousName', label: 'Previous name' },
-      { key: 'callSign', label: 'Call sign' },
-      { key: 'vesselType', label: 'Vessel type' },
-      { key: 'classificationSociety', label: 'Classification society' },
-      { key: 'yearBuilt', label: 'Year built' },
-      { key: 'grossTonnage', label: 'Gross tonnage' },
-      { key: 'deadweight', label: 'Deadweight' },
-      { key: 'flag', label: 'Flag' },
-      { key: 'registryPort', label: 'Port of registry' },
+      { key: 'callSign', label: 'Call sign', fieldId: 10040 },
+      { key: 'vesselType', label: 'Vessel type', fieldId: 10042 },
+      { key: 'classificationSociety', label: 'Classification society', fieldId: 10044 },
+      { key: 'yearBuilt', label: 'Year built', fieldId: 10045 },
+      { key: 'grossTonnage', label: 'Gross tonnage', fieldId: 10046 },
+      { key: 'deadweight', label: 'Deadweight', fieldId: 10047 },
+      { key: 'flag', label: 'Flag', fieldId: 10041 },
+      { key: 'registryPort', label: 'Port of registry', fieldId: 10390 },
     ],
   },
   {
@@ -86,6 +96,7 @@ export const FIELD_ENTITIES = [
     module: 'samples',
     viewPermission: 'samples.view',
     customFieldEntity: null,
+    catalogueModule: null,
     /** Plus each service type's batch and sample fields (`<serviceTypeId>.<key>`). */
     fields: [],
   },
@@ -95,6 +106,7 @@ export const FIELD_ENTITIES = [
     module: 'reports',
     viewPermission: 'lab-reports.view',
     customFieldEntity: null,
+    catalogueModule: null,
     fields: [
       {
         key: 'publishNote',
@@ -115,6 +127,7 @@ export const FIELD_ENTITIES = [
   module: ModuleKey;
   viewPermission: PermissionKey;
   customFieldEntity: string | null;
+  catalogueModule: string | null;
   fields: readonly FieldDefinition[];
 }[];
 
@@ -222,7 +235,14 @@ export type SetRoleFieldAccessRequest = z.infer<typeof setRoleFieldAccessSchema>
 /** One group of fields in the role editor (e.g. "Custom fields", or a service type). */
 export interface FieldAccessGroupDto {
   label: string;
-  fields: { key: string; label: string; levels: FieldAccess[]; hint: string | null }[];
+  fields: {
+    key: string;
+    label: string;
+    levels: FieldAccess[];
+    hint: string | null;
+    /** Field ID in the Field Definitions catalogue; null when the field is not in it. */
+    fieldId: number | null;
+  }[];
 }
 
 /** The fields a tenant's roles can restrict, per record type. */

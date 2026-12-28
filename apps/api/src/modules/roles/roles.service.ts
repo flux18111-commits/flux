@@ -31,6 +31,7 @@ import type { AuthUser, TenantContext } from '../auth/auth.types';
 import {
   describeFieldAccess,
   fieldAccessCatalogue,
+  loadCatalogueFields,
   validateFieldAccess,
 } from './role-field-access';
 import { ROLE_GRANT_INCLUDE, grantOf } from './role-loader';
@@ -385,7 +386,7 @@ export class RolesService {
   /** Fields this tenant's roles can restrict (Field Access tab). */
   fieldCatalogue(ctx: TenantContext): Promise<FieldAccessCatalogueDto> {
     return this.db.run(ctx.tenantId, async (tx) =>
-      fieldAccessCatalogue(tx, await tenantModules(tx)),
+      fieldAccessCatalogue(tx, await tenantModules(tx), await loadCatalogueFields(this.prisma)),
     );
   }
 
@@ -401,7 +402,12 @@ export class RolesService {
       const role = await this.find(tx, id);
       if (role.isSystem) throw SYSTEM_ROLE_LOCKED();
       const licensed = await tenantModules(tx);
-      const { entries, labelOf } = await validateFieldAccess(tx, licensed, input);
+      const { entries, labelOf } = await validateFieldAccess(
+        tx,
+        licensed,
+        input,
+        await loadCatalogueFields(this.prisma),
+      );
       const describe = (e: { entity: string; field: string; access: string }) =>
         describeFieldAccess(labelOf(e.entity, e.field), e.access);
       const before = role.fieldAccess.map(describe);

@@ -69,6 +69,12 @@ export const NAVIGATION: NavGroup[] = [
         platformOnly: true,
       },
       {
+        href: '/platform/field-definitions',
+        label: 'Field definitions',
+        icon: 'fields',
+        platformOnly: true,
+      },
+      {
         href: '/admin/reference-data',
         label: 'Organisation lists',
         icon: 'reference',

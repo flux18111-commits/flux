@@ -135,6 +135,7 @@ renders the shell: a sidebar built from `lib/navigation.ts`, showing only what t
 | `/lab/publish`                   | `report.publish`                        | Reports ready to publish; publish from the report page                                                |
 | `/admin/audit`                   | `audit.view`                            | Audit log with filters                                                                                |
 | `/platform/masters`              | Platform admins                         | FLUX defaults: master types and their values (add, edit, delete)                                      |
+| `/platform/field-definitions`    | Platform admins                         | Field definitions: the central field catalogue; add, edit, deactivate; spreadsheet import             |
 | `/platform/countries`            | Platform admins                         | Countries & ports: add, edit and delete countries, ports and currencies; spreadsheet import           |
 | `/platform/audit`                | Platform admins                         | Platform-level audit log                                                                              |
 
@@ -385,6 +386,24 @@ add, edit, activate/deactivate, delete, import).
   import. A row with a code updates that record; without one, it updates the record with the same
   unique value, or is added with the next free code. One workbook can hold all five sheets: each
   import uses the first sheet with its columns.
+
+## Field definitions
+
+The central field catalogue (M28), from the _FLUX Field Definitions Catalogue_. It is global (no
+`tenant_id`) and only the super admin reads or changes it, on **Masters → Field definitions**.
+
+- A **definition** has a numeric Field ID (10001 upwards), name, type, source, source reference
+  and Active flag. Its **usages** are the module and functional area pairs it appears in, so a
+  field reused elsewhere keeps one Field ID.
+- Definitions are deactivated, never deleted, so a Field ID is not reused.
+- Spreadsheet import takes the 8 grid columns, one row per usage. It adds and changes, but never
+  removes.
+- **Initial data** is `apps/api/prisma/data/field-definitions.csv`: 399 definitions (10001–10389
+  from the catalogue, 10390–10399 from its addendum), loaded by the seed while the table is empty.
+- **Field access:** a role's Field Access tab shows the client and vessel fields the app
+  enforces under their catalogue name, Field ID, module and functional area. The link is
+  `fieldId` in `FIELD_ENTITIES` (`packages/shared/src/access/fields.ts`); add it when a new
+  field is enforced. Forms and report templates do not read the catalogue.
 
 ## Clients
 
