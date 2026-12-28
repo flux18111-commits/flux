@@ -121,6 +121,9 @@ export function FieldAccessForm({
                         <tr key={field.key}>
                           <th scope="row">
                             {field.label}
+                            {field.fieldId && (
+                              <span className={styles.rowHint}>Field ID {field.fieldId}</span>
+                            )}
                             {field.hint && <span className={styles.rowHint}>{field.hint}</span>}
                           </th>
                           {FIELD_ACCESS_LEVELS.map((level) =>

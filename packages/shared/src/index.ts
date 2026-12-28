@@ -12,6 +12,7 @@ export * from './audit/audit';
 export * from './reference/reference';
 export * from './geo/geo';
 export * from './lab-masters/lab-masters';
+export * from './field-definitions/field-definitions';
 export * from './clients/clients';
 export * from './custom-fields/custom-fields';
 export * from './vessels/vessels';

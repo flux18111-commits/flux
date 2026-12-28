@@ -8,13 +8,89 @@ import {
   type FieldAccess,
   type FieldAccessCatalogueDto,
   type FieldAccessGroupDto,
+  type FieldDefinition,
   type FieldIssue,
   type ModuleKey,
   type RoleFieldAccessEntry,
   type SetRoleFieldAccessRequest,
 } from '@flux/shared';
 import { AppException } from '../../common/errors/app.exception';
+import type { PrismaService } from '../../database/prisma.service';
 import type { TenantTx } from '../../database/tenant-db.service';
+
+/** What the role editor takes from a Field Definition. */
+export interface CatalogueField {
+  name: string;
+  isActive: boolean;
+  usages: { module: string; functionalArea: string }[];
+}
+
+/**
+ * The definitions of the fields the app enforces, by Field ID. Field Definitions are platform
+ * data, so `db` must be the owner connection, not a tenant transaction.
+ */
+export async function loadCatalogueFields(
+  db: Pick<PrismaService, 'fieldDefinition'>,
+): Promise<Map<number, CatalogueField>> {
+  const ids = FIELD_ENTITIES.flatMap((e) =>
+    e.fields.flatMap((f: FieldDefinition) => (f.fieldId ? [f.fieldId] : [])),
+  );
+  const rows = await db.fieldDefinition.findMany({
+    where: { fieldId: { in: ids } },
+    include: { usages: { orderBy: { position: 'asc' } } },
+  });
+  return new Map(rows.map((r) => [r.fieldId, r]));
+}
+
+const inactive = (active: boolean) => (active ? '' : ' (inactive)');
+
+/**
+ * An entity's fixed fields. Those in the Field Definitions catalogue take its name and are
+ * grouped by module and functional area, in Field ID order; the rest follow in one group.
+ * Without the catalogue (not loaded yet) they are all one group.
+ */
+function fixedGroups(
+  entity: (typeof FIELD_ENTITIES)[number],
+  catalogue: ReadonlyMap<number, CatalogueField>,
+): FieldAccessGroupDto[] {
+  const groups = new Map<string, FieldAccessGroupDto['fields']>();
+  const others: FieldAccessGroupDto['fields'] = [];
+  for (const f of entity.fields as readonly FieldDefinition[]) {
+    const field = {
+      key: f.key,
+      label: f.label,
+      levels: [...(f.levels ?? FIELD_ACCESS_KEYS)],
+      hint: f.hint ?? null,
+      fieldId: null,
+    };
+    const found = f.fieldId ? catalogue.get(f.fieldId) : undefined;
+    const usage =
+      found?.usages.find((u) => u.module === entity.catalogueModule) ?? found?.usages[0];
+    if (!found || !usage) {
+      others.push(field);
+      continue;
+    }
+    const group = `${usage.module} › ${usage.functionalArea}`;
+    const renamed = found.name.toLowerCase() !== f.label.toLowerCase();
+    groups.set(group, [
+      ...(groups.get(group) ?? []),
+      {
+        ...field,
+        fieldId: f.fieldId!,
+        label: `${found.name}${inactive(found.isActive)}`,
+        hint: f.hint ?? (renamed ? `Shown as “${f.label}” on screens` : null),
+      },
+    ]);
+  }
+  const listed = [...groups].map(([label, fields]) => ({
+    label,
+    fields: fields.sort((a, b) => a.fieldId! - b.fieldId!),
+  }));
+  if (others.length > 0) {
+    listed.push({ label: listed.length > 0 ? 'Not in the catalogue' : 'Fields', fields: others });
+  }
+  return listed;
+}
 
 /**
  * The fields this tenant's roles can restrict: each record type's fixed fields, plus its custom
@@ -24,6 +100,7 @@ import type { TenantTx } from '../../database/tenant-db.service';
 export async function fieldAccessCatalogue(
   tx: TenantTx,
   licensed: readonly ModuleKey[],
+  definitions: ReadonlyMap<number, CatalogueField>,
 ): Promise<FieldAccessCatalogueDto> {
   const [customFields, serviceTypes] = await Promise.all([
     tx.customFieldDefinition.findMany({
@@ -44,22 +121,10 @@ export async function fieldAccessCatalogue(
     }),
   ]);
   const all = [...FIELD_ACCESS_KEYS];
-  const inactive = (active: boolean) => (active ? '' : ' (inactive)');
 
   return {
     entities: FIELD_ENTITIES.filter((e) => licensed.includes(e.module)).map((entity) => {
-      const groups: FieldAccessGroupDto[] = [];
-      if (entity.fields.length > 0) {
-        groups.push({
-          label: 'Fields',
-          fields: entity.fields.map((f) => ({
-            key: f.key,
-            label: f.label,
-            levels: [...((f as { levels?: readonly FieldAccess[] }).levels ?? all)],
-            hint: (f as { hint?: string }).hint ?? null,
-          })),
-        });
-      }
+      const groups = fixedGroups(entity, definitions);
       if (entity.customFieldEntity) {
         const own = customFields.filter((c) => c.entity === entity.customFieldEntity);
         if (own.length > 0) {
@@ -70,6 +135,7 @@ export async function fieldAccessCatalogue(
               label: `${c.label}${inactive(c.isActive)}`,
               levels: all,
               hint: null,
+              fieldId: null,
             })),
           });
         }
@@ -84,6 +150,7 @@ export async function fieldAccessCatalogue(
               label: `${f.label}${inactive(f.isActive)}`,
               levels: all,
               hint: f.scope === 'BATCH' ? 'Batch field' : 'Sample field',
+              fieldId: null,
             })),
           });
         }
@@ -102,17 +169,19 @@ export async function validateFieldAccess(
   tx: TenantTx,
   licensed: readonly ModuleKey[],
   input: SetRoleFieldAccessRequest,
+  definitions: ReadonlyMap<number, CatalogueField>,
 ): Promise<{
   entries: (RoleFieldAccessEntry & { label: string })[];
   /** Label of any field, by "entity|field" (falls back to the key). */
   labelOf: (entity: string, field: string) => string;
 }> {
-  const catalogue = await fieldAccessCatalogue(tx, licensed);
+  const catalogue = await fieldAccessCatalogue(tx, licensed, definitions);
   const known = new Map<string, { label: string; levels: FieldAccess[] }>();
   for (const entity of catalogue.entities) {
     for (const group of entity.groups) {
       for (const field of group.fields) {
-        const prefix = group.label === 'Fields' ? '' : `${group.label} › `;
+        // Custom and registration field keys have a dot; their group tells them apart.
+        const prefix = field.key.includes('.') ? `${group.label} › ` : '';
         known.set(`${entity.key}|${field.key}`, {
           label: `${entity.name} › ${prefix}${field.label}`,
           levels: field.levels,

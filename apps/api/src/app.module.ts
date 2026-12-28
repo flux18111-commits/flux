@@ -21,6 +21,7 @@ import { PlatformModule } from './modules/platform/platform.module';
 import { ReferenceDataModule } from './modules/reference-data/reference-data.module';
 import { GeoModule } from './modules/geo/geo.module';
 import { LabMastersModule } from './modules/lab-masters/lab-masters.module';
+import { FieldDefinitionsModule } from './modules/field-definitions/field-definitions.module';
 import { RolesModule } from './modules/roles/roles.module';
 import { UsersModule } from './modules/users/users.module';
 import { VesselsModule } from './modules/vessels/vessels.module';
@@ -63,6 +64,7 @@ export const REQUEST_ID_HEADER = 'x-request-id';
     ReferenceDataModule,
     GeoModule,
     LabMastersModule,
+    FieldDefinitionsModule,
     CustomFieldsModule,
     ClientsModule,
     VesselsModule,
